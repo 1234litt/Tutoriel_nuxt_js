@@ -1,15 +1,20 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Raoul tu es le meilleur"/>
+  <h1>Bonjour vue, <strong>{{ msg }}</strong> </h1>
+  <h3>Name:{{ user.name }}: Age : {{ user.age }}</h3>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
 
 export default {
   name: 'App',
-  components: {
-    HelloWorld
+  data() {
+    return {
+      msg: 'manger de la bonne nourriture',
+      user: {
+        name: 'Cherries',
+        age: 24
+      }
+    }
   }
 }
 </script>
@@ -17,10 +22,12 @@ export default {
 <style>
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
+  color: red;
+  margin: 50px;
+}
+strong {
+  color: black;
+  opacity: .3;
+  display: block;
 }
 </style>
