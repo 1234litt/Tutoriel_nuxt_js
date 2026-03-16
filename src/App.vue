@@ -1,50 +1,43 @@
 <template>
-  <h1>Bonjour vue, <strong >{{ msg }} computed: {{ maFunction }}</strong> </h1>
-  <h3>Name:{{ user.name }}: Age : {{ user.age }}</h3>
-  <input :type="type" v-model='user.age'/><br>
-  <n-button
-  strong secondary round 
-  type="warning" 
-  v-on:click="handleClick"
-  class="secondaryBtn"
-  >
-      Clique
-  </n-button>
- 
+  <input v-model.trim="fname" placeholder="Entre ton nom">
+   <input v-model="lname" placeholder="Entre ton prénom">
+  <p> Hello {{ fullName }}</p>
+  <MenuComponent></MenuComponent>
+  <MenuComponent></MenuComponent>
+  <HelloWorldComponent></HelloWorldComponent>
 </template>
 
 <script>
-import {NButton} from 'naive-ui'
+import MenuComponent from './components/Menu.vue';
+import HelloWorldComponent from './components/HelloWorld.vue';
 
 export default {
   name: 'App',
   data() {
     return {
-      msg: 50,
-      user: {
-        name: 'Cherries',
-        age: 24
-      },
-      type: 'password'
+      fname:'',
+      lname:''
     }
   },
-
-  components : {
-      NButton
-  },
-
-  methods : {
-    handleClick() {
-      return this.msg++
+  watch:{
+    fname(){
+      this.updateFullName()
+    },
+    lname(){
+      this.updateFullName()
     }
   },
-
-  computed : {
-    maFunction() {
-      return this.msg + 5
+  methods:{
+    updateFullName(){
+      this.fullName = this.fname + ' ' + this.lname
     }
+  },
+  components:{
+    MenuComponent,
+    HelloWorldComponent
   }
 }
+
 </script>
 
 <style>
@@ -57,5 +50,6 @@ export default {
   padding-inline: 25px;
   margin-top: 10px;
 }
+
 
 </style>

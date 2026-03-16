@@ -1,11 +1,12 @@
 <template>
   <div class="hello">
+    <h5>Je suis le composent hello world</h5>
   </div>
 </template>
 
 <script>
 export default {
-  name: 'HelloWorld',
+  name: 'HelloWorldComponent',
 }
 </script>
 
